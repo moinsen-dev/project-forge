@@ -1,0 +1,241 @@
+# {{PROJECT_NAME}} Architecture Contract
+
+This document owns technical boundaries, canonical state, interfaces, execution
+order, lifecycle, diagnostics, and performance budgets.
+
+## Hard Rules
+
+1. Canonical gameplay state is independent from Three.js objects.
+2. Rendering reads state; it does not own collision, scoring, or objectives.
+3. Simulation uses a fixed step when deterministic behavior is required.
+4. Randomness is explicit and seeded.
+5. Subsystems communicate through typed interfaces and canonical events.
+6. Runtime assets are local, original, and manifest-owned by default.
+7. Hot paths keep allocation and unbounded growth measurable.
+8. Every owned GPU, DOM, audio, timer, and event resource is disposable.
+9. Browser lifecycle transitions are explicit state transitions.
+10. Diagnostics observe production paths rather than replacing them.
+
+## Runtime
+
+- Browser application built with Vite.
+- Three.js with WebGL2 rendering.
+- JavaScript or TypeScript selected before implementation.
+- Node.js-based local verification tools.
+- No server requirement unless the product contract explicitly adds one.
+
+Record exact dependency versions and the reason for each runtime dependency.
+Use established libraries for non-trivial physics or other mature domain logic
+when the game requires them.
+
+## Coordinates And Time
+
+Define before coding:
+
+- world axes and units,
+- handedness,
+- gameplay plane or full 3D authority,
+- fixed simulation rate,
+- maximum accumulated time and catch-up steps,
+- render interpolation rule,
+- pause and focus-loss behavior,
+- quantization used for replay hashes.
+
+The simulation must not silently change with refresh rate.
+
+## Subsystem Interface
+
+Every subsystem exposes an explicit lifecycle:
+
+```text
+create(dependencies, config)
+reset(initialState)
+fixedUpdate(state, commands, dt)
+render(interpolatedState, frameContext)
+dispose()
+```
+
+Adapt signatures to the chosen language. Keep dependencies injected and
+ownership visible. Avoid hidden global service locators.
+
+## Ownership Map
+
+Recommended first boundaries:
+
+| subsystem | owns | does not own |
+|---|---|---|
+| core | clock, lifecycle, config, seeded RNG, events | game-specific presentation |
+| simulation | authoritative entities and rules | scene graph |
+| collision/physics | canonical shapes, contacts, constraints | decorative meshes |
+| input | semantic commands, binding, focus safety | direct state mutation |
+| level/content | authored data and validation | renderer internals |
+| rendering | scene, materials, lighting, interpolation | gameplay authority |
+| camera | framing, motion comfort, resize | objective rules |
+| UI | HUD, pause, results, accessibility | simulation timing |
+| audio | voices, buses, timing, lifecycle | game outcomes |
+| diagnostics | fixtures, replay, capture, metrics | alternate game rules |
+
+Freeze shared schemas before assigning parallel work.
+
+## Canonical State
+
+Define a serializable state containing at least:
+
+```text
+simulation frame and time
+run phase
+seed and RNG state
+player state
+world and objective state
+active hazards or opponents
+score/progression state
+pending canonical events
+diagnostic counters
+```
+
+Three.js vectors, meshes, materials, audio nodes, DOM nodes, and functions do not
+belong in canonical state.
+
+## Simulation Order
+
+Document one deterministic order. A common starting point:
+
+1. sample semantic commands,
+2. advance timers and state machines,
+3. update player intent and forces,
+4. update AI or hazards,
+5. integrate motion,
+6. solve constraints,
+7. perform canonical collision queries,
+8. resolve damage, objectives, scoring, and failure,
+9. emit canonical events,
+10. update replay hash and diagnostics.
+
+Changing this order is an architecture change and requires replay evidence.
+
+## Events
+
+Define canonical event names and payload ownership before cross-system work.
+Events should describe completed facts, for example:
+
+```text
+run-started
+primary-action
+contact-resolved
+objective-advanced
+damage-applied
+player-failed
+run-completed
+```
+
+Rendering, UI, and audio may react to events but cannot change their outcome.
+
+## Input Contract
+
+- Map devices to semantic actions.
+- Record commands at the simulation boundary.
+- Ignore or clear stuck input on focus loss.
+- Pause prevents simulation accumulation.
+- Remapping cannot create duplicate destructive bindings silently.
+- Scripted playtests use the same command path as players.
+
+## Rendering Contract
+
+- Build a stable full-bleed scene framing the actual game.
+- Interpolate between authoritative simulation states.
+- Keep gameplay-critical silhouettes and collision boundaries readable.
+- Bound dynamic lights, particles, decals, debris, and post-processing passes.
+- Prewarm ordinary-play shader variants.
+- Handle resize and context loss without corrupting canonical state.
+- Dispose replaced geometries, materials, textures, render targets, and passes.
+
+## Camera Contract
+
+Define:
+
+- framing target and look-ahead,
+- position and rotation limits,
+- smoothing in time units,
+- shake sources, caps, and decay,
+- narrow viewport behavior,
+- reduced-motion behavior.
+
+Camera motion cannot obscure hazards, objectives, or critical UI.
+
+## UI And Accessibility
+
+- HUD consumes stable view models.
+- Menus, pause, and results are keyboard accessible.
+- Focus is visible and restored predictably.
+- Text fits supported viewports without occluding play.
+- Do not rely on color alone for critical state.
+- Respect reduced motion and provide independent audio controls.
+- Loading, paused, unavailable, failure, and recovery states are explicit.
+
+## Audio Contract
+
+- Audio starts only after valid user interaction.
+- Use bounded voice pools and explicit buses.
+- Schedule action feedback from canonical events.
+- Pause, restart, visibility changes, and disposal are handled.
+- Original local assets or synthesized sources are required by default.
+
+## Diagnostics
+
+Provide fixtures for every named review state. Each capture records:
+
+```text
+build id
+source revision
+config hash
+seed
+viewport
+simulation frame
+input-log id
+state hash
+console-error count
+```
+
+Debug controls may establish a fixture, but acceptance playtests must still use
+the real input and game-rule paths.
+
+## Standard Commands
+
+The implementation must eventually expose:
+
+```bash
+npm run build
+npm run playtest
+npm run shotset
+npm run baseline
+npm run imagediff
+npm run replaycheck
+npm run profile
+```
+
+A missing command leaves its gate `unverified`.
+
+## Performance Budgets
+
+Set device and viewport-specific budgets before final acceptance. Measure active
+normal play and the worst credible integrated state. Report:
+
+- frame-time p50, p95, p99, and worst,
+- long tasks and shader compiles,
+- draw calls and triangles,
+- active bounded object counts,
+- JavaScript and GPU memory trend where available,
+- scenario, duration, build, and environment.
+
+Idle-camera median FPS is not acceptance evidence.
+
+## First Build Order
+
+1. Freeze product rules, axes, time, state, and event contracts.
+2. Bootstrap lifecycle, fixed step, RNG, input log, and diagnostics.
+3. Prove the primary verb in an integrated representative space.
+4. Add canonical collision, objective, success, failure, and retry.
+5. Establish representative rendering, camera, UI, audio, and feedback.
+6. Add deterministic review fixtures and scripted playtest.
+7. Profile and fix the first vertical slice.
+8. Only then expand content and secondary systems.

@@ -1,0 +1,27 @@
+# {{PROJECT_NAME}} Quality Gates
+
+`unverified` is honest incomplete evidence, not a pass.
+
+| gate | scenario | evidence | acceptance | status |
+|---|---|---|---|---|
+| contract | generated project contract | strict validator output | all required files, sections, and machine state valid | unverified |
+| build | production build | command log | clean exit with no unresolved runtime import | unverified |
+| first-input | boot and first player action | scripted input plus capture | input is immediate, readable, and focus-safe | unverified |
+| primary-verb | central game action | input log, trace, capture | action is coherent and supports the innovation hypothesis | unverified |
+| objective | complete first-slice objective | scripted playtest | objective can be completed through real controls | unverified |
+| failure-retry | representative failure | scripted playtest and timing | failure is clear and retry is immediate | unverified |
+| determinism | repeated fixture | matching state hashes | same metadata produces same quantized result | unverified |
+| visual-desktop | representative named states | screenshot set | no critical/high defect or placeholder presentation | unverified |
+| visual-narrow | narrow supported viewport | screenshot set | play and text remain readable without overlap | unverified |
+| accessibility | keyboard, focus, pause, reduced motion | audit and runtime trace | all contracted interactions remain operable | unverified |
+| lifecycle | resize, focus loss, restart, context recovery | scripted scenarios | no stuck input, state corruption, or uncaught error | unverified |
+| performance | worst credible active state | profile report | agreed percentile, worst-frame, and growth budgets pass | unverified |
+| originality | legal reference review | critic report | identity remains original and legally distinct | unverified |
+| final-review | complete review set | independent critic report | every required state receives PASS | unverified |
+| final-verification | claimed release evidence | independent verifier report | artifacts match the claimed revision and conditions | unverified |
+
+## Required Metadata
+
+Every artifact records the build id, source revision, config hash, environment,
+viewport, scenario, seed where applicable, simulation frame or timestamp, input
+log, state hash where applicable, and console-error count.

@@ -1,0 +1,231 @@
+# {{PROJECT_NAME}} Agent Operating Contract
+
+This contract is agent- and model-neutral. Roles may run as parallel isolated
+workers, sequential isolated workers, or explicit passes in one context.
+Capability differences change scheduling and evidence status, not acceptance.
+
+## Read Order
+
+Before planning, editing, reviewing, or running:
+
+1. Read this file.
+2. Read `project.yaml`.
+3. Read `ARCHITECTURE.md`.
+4. Read `prompt.md`.
+5. Read `ASSIGNMENTS.md` and `QUALITY_GATES.md`.
+6. Inspect implementation, tests, tools, Git state, and existing changes.
+
+When documents disagree, follow the latest explicit user instruction, then
+legal and safety constraints, then update the owning contract before dependent
+work continues.
+
+## Mission
+
+Ship the complete product described in `prompt.md` through bounded,
+evidence-backed vertical slices. Code volume, elapsed effort, task labels, and
+confidence are not proof.
+
+## Non-Negotiable Rules
+
+- Work only in explicitly owned paths.
+- Preserve changes made by others.
+- Never use destructive version-control commands without explicit approval.
+- Keep the integrated runtime bootable after every accepted slice.
+- Do not change shared state, event, or dependency contracts silently.
+- Do not derive game-rule claims from render objects.
+- Do not claim interaction quality without the real input path.
+- Do not claim visual quality without representative captures.
+- Do not claim determinism without repeated matching evidence.
+- Do not claim performance from static or median-only measurements.
+- Dispose owned runtime resources.
+- Record unavailable evidence as `unverified`.
+
+## Roles
+
+### Lead And Integrator
+
+Owns:
+
+- product sequencing and vertical-slice definitions,
+- shared contracts and current assignments,
+- dependency and integration order,
+- overlapping or coupled-system scheduling,
+- baseline approval,
+- aggregation of critic findings,
+- final evidence report.
+
+The lead integrates continuously and cannot be the only critic or verifier for
+its own implementation.
+
+### Implementer
+
+Owns one bounded slice. It:
+
+- inspects accepted contracts and dependencies,
+- edits only assigned paths,
+- implements behavior in the real integrated game,
+- adds focused tests,
+- runs required local gates,
+- captures assigned evidence,
+- fixes critic findings at root cause,
+- hands off exact paths, commands, results, and residual risk.
+
+It cannot approve its own user-facing quality.
+
+### Adversarial Critic
+
+Must not have authored the reviewed slice. It:
+
+- runs the integrated build,
+- exercises real controls,
+- reviews named captures at intended viewports,
+- compares legal references when requested,
+- reports defects in severity order,
+- identifies the likely owner and observable closing condition,
+- rejects placeholders, unreadable action, instability, and unsupported claims.
+
+Critics report; they do not silently rewrite the reviewed subsystem.
+
+### Verifier
+
+Confirms:
+
+- commands ran against the claimed revision,
+- evidence metadata and named states match,
+- playtests use the real input path,
+- replay or reproducibility evidence repeats,
+- errors and active performance scenarios were inspected,
+- baseline changes had separate approval,
+- acceptance was not inferred from code inspection.
+
+## Capability Fallbacks
+
+Record available capabilities at the start of work.
+
+| environment | required behavior |
+|---|---|
+| parallel isolated workers | fan out disjoint assignments |
+| sequential isolated workers | execute roles one at a time |
+| one context | use explicit role passes; disclose limited independence |
+| no browser automation | use manual proof or leave browser gates unverified |
+| no screenshots/video | leave visual or motion gates unverified |
+| no audio inspection | leave audio quality unverified |
+| no profiler | leave measured performance unverified |
+| no reference access | review originality locally and disclose limited comparison |
+
+Never lower a gate to fit available tools.
+
+## Assignment Contract
+
+Before implementation, record:
+
+| field | required content |
+|---|---|
+| slice id | stable short identifier |
+| objective | one observable integrated outcome |
+| owner | one implementer role or context |
+| owned paths | exact files or directories |
+| dependencies | accepted contracts or slices |
+| acceptance | observable closing conditions |
+| evidence | commands, states, captures, hashes, metrics |
+| critic | different reviewer |
+| verifier | different reviewer when consequential |
+| status | pending, active, review, rework, verify, accepted, blocked |
+
+Two active assignments never own the same path. Out-of-scope defects are
+reported to the lead instead of being edited.
+
+## Safe Fan-Out
+
+Parallelize only when:
+
+- paths are disjoint,
+- interfaces are frozen,
+- acceptance is reproducible,
+- outputs do not need concurrent coupled tuning,
+- one lead owns integration.
+
+Keep shared schemas, coupled rules, cross-system timing, package changes,
+baseline approval, and final integration sequential.
+
+## Slice Lifecycle
+
+1. **Contract:** Record owner, paths, dependencies, acceptance, and evidence.
+2. **Implement:** Build the smallest complete integrated behavior.
+3. **Self-check:** Run build and focused deterministic checks.
+4. **Exercise:** Use the real runtime and input path.
+5. **Capture:** Record named artifacts and metrics.
+6. **Critique:** Obtain independent adversarial review.
+7. **Rework:** Fix the highest-severity root cause.
+8. **Repeat:** Recapture until review passes.
+9. **Verify:** Independently confirm commands and evidence.
+10. **Integrate:** Accept and rerun affected cross-system gates.
+
+Never skip from implementation to accepted.
+
+## Evidence States
+
+Use:
+
+- `unverified`: required evidence is absent,
+- `running`: capture or verification is in progress,
+- `passed`: evidence meets its observable condition,
+- `failed`: evidence demonstrates a local defect,
+- `blocked`: an external constraint prevents meaningful progress.
+
+Only evidence owners update gate status. Failed history remains traceable.
+
+## Critic Handoff
+
+```text
+VERDICT: PASS | REWORK | BLOCKED | UNVERIFIED
+SLICE: <id>
+REVISION: <revision or build id>
+INDEPENDENCE: independent | limited
+
+FINDINGS:
+1. [critical|high|medium|low] <observable symptom>
+   Reproduce: <steps, fixture, or input log>
+   Evidence: <artifact or metric>
+   Owner: <subsystem>
+   Acceptance: <observable closing condition>
+
+TOP NEXT FIX: <highest-impact correction>
+RESIDUAL RISK: <unproven claim>
+```
+
+## Implementer Handoff
+
+```text
+SLICE: <id>
+OWNED PATHS: <paths>
+REVISION: <revision or worktree state>
+IMPLEMENTED: <observable behavior>
+COMMANDS: <exact commands and outcomes>
+EVIDENCE: <artifact paths and metadata>
+KNOWN DEFECTS: <remaining findings>
+OUT-OF-SCOPE: <reported issues>
+READY FOR: review | blocked
+```
+
+## Integration Rules
+
+- Integrate accepted dependencies before dependents.
+- Rerun affected gates after every shared-contract change.
+- Resolve merge conflicts according to contract ownership.
+- Do not accept stale screenshots, hashes, or profiles after behavior changes.
+- Baseline changes require separate lead approval.
+- Keep the main integrated path runnable.
+
+## Final Acceptance
+
+Final acceptance requires:
+
+- complete product loop,
+- named success and failure states,
+- lifecycle and accessibility behavior,
+- all required evidence gates passed,
+- no critical or high defect,
+- independent review and verification,
+- explicit residual limitations,
+- exact commands and artifacts in the final report.

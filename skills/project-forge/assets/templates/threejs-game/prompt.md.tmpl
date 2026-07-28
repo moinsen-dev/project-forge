@@ -1,0 +1,152 @@
+# {{PROJECT_NAME}} Product Prompt
+
+Build **{{PROJECT_NAME}}**, an original browser-based Three.js game.
+
+## Concept
+
+{{CONCEPT}}
+
+## Product Target
+
+Create a complete, immediately playable commercial-quality game experience, not
+a technology demo, disconnected mechanic collection, greybox, or visual mock.
+
+The first production milestone must prove the central player verb, the intended
+feedback loop, one complete objective, success, failure, and immediate retry
+inside the real runtime.
+
+## Discovery Contract
+
+Before broad implementation, make these product decisions concrete:
+
+- intended player and session length,
+- player fantasy,
+- central verb and mastery curve,
+- innovation hypothesis,
+- complete core loop,
+- success and failure conditions,
+- first vertical slice,
+- named review states,
+- deliberately excluded scope,
+- originality and legal-distinctness boundaries.
+
+Record inferred decisions as assumptions in `project.yaml`. Test the innovation
+hypothesis in the smallest integrated playable before freezing expensive
+production architecture around it.
+
+## Core Loop
+
+Replace this bootstrap loop with project-specific, player-visible steps:
+
+1. Enter a readable playable state.
+2. Use the primary verb through the real input path.
+3. Encounter pressure that makes the verb meaningful.
+4. Make a consequential choice or demonstrate mastery.
+5. Reach an explicit success or failure state.
+6. Receive clear feedback and restart or continue quickly.
+
+## Non-Negotiable Rules
+
+- The game must be original in name, fiction, levels, visual identity, audio,
+  interface composition, and presentation.
+- Three.js renders the experience; canonical game rules must not depend on scene
+  graph transforms.
+- The first screen is the playable experience, not a marketing page.
+- Input, simulation, collision, scoring, objectives, and failure are testable.
+- Random behavior uses an explicit seed when reproducibility matters.
+- The game handles pause, focus loss, resize, restart, and WebGL context loss.
+- Runtime assets are local and manifest-owned unless the contract says otherwise.
+- UI never hides critical play information and remains usable at narrow widths.
+- Effects, projectiles, lights, audio voices, and spawned objects are bounded.
+
+Add project-specific rules here before production begins.
+
+## First Vertical Slice
+
+The first slice must contain:
+
+- a representative playable space,
+- the primary player action,
+- one complete objective,
+- one meaningful pressure or obstacle,
+- success and failure,
+- fast retry,
+- representative camera, rendering, effects, UI, and audio,
+- a scripted playtest path,
+- named deterministic or reproducible captures,
+- an active performance scenario.
+
+Do not add broad progression, content volume, multiplayer, accounts, procedural
+generation, or secondary systems until this slice proves the core experience.
+
+## Controls And Camera
+
+Define all required actions semantically before binding keys or devices. Support
+keyboard by default, visible remapping when scope requires it, focus-safe input,
+pause, reduced motion, and a camera that preserves gameplay readability.
+
+## Presentation
+
+Create one coherent visual identity suited to the game:
+
+- readable silhouettes and depth,
+- grounded geometry and materials,
+- lighting that reveals rather than conceals gameplay,
+- effects synchronized to action,
+- restrained UI outside the playfield,
+- audio that communicates action, pressure, success, and failure,
+- no obvious placeholders in accepted review states.
+
+Use relevant commercial references to expose quality gaps. Do not copy them.
+
+## Production Method
+
+Every slice follows:
+
+1. contract ownership, acceptance, and evidence,
+2. implement the smallest complete integrated behavior,
+3. exercise it through the real runtime and input path,
+4. capture named evidence,
+5. obtain criticism from a reviewer that did not author the slice,
+6. fix the highest-impact root cause,
+7. repeat until the evidence passes,
+8. independently verify the claimed result,
+9. integrate and rerun affected gates.
+
+Parallelize only independent work with disjoint owned paths and frozen
+interfaces. Integrate and tune coupled gameplay, input, camera, rendering, UI,
+audio timing, and shared schemas sequentially.
+
+If isolated workers are unavailable, run the roles as explicit sequential passes.
+If browser, visual, audio, or profiling evidence cannot be captured, leave that
+gate `unverified`.
+
+## Required Evidence
+
+The finished project must provide real commands for:
+
+- production build,
+- scripted playtest,
+- named screenshot set,
+- approved baseline and image comparison,
+- deterministic replay or equivalent reproducibility check,
+- active-scenario performance profile.
+
+Evidence must identify the build, config, scenario, environment, viewport,
+input log, seed where applicable, and console-error count.
+
+## Acceptance
+
+Do not declare completion until:
+
+- the complete intended loop is playable,
+- every named success and failure state works,
+- controls, pause, focus loss, resize, restart, and recovery work,
+- required build and runtime gates pass,
+- repeated deterministic evidence matches where claimed,
+- no uncaught runtime errors remain,
+- no critical gameplay, visual, audio, accessibility, originality, or
+  performance defect remains,
+- an independent critic accepts every required review state,
+- an independent verifier confirms the evidence,
+- the final report distinguishes passed, failed, blocked, and unverified claims.

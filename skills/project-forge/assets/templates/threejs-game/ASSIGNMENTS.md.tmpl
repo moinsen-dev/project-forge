@@ -1,0 +1,25 @@
+# {{PROJECT_NAME}} Active Assignments
+
+Only the lead changes ownership. Two active slices never own the same path.
+
+| slice | objective | owner | owned paths | dependencies | critic | verifier | status |
+|---|---|---|---|---|---|---|---|
+| discovery | Freeze the central verb, core loop, exclusions, and first slice | lead | `project.yaml`, `prompt.md` | none | independent product critic | contract verifier | active |
+| bootstrap | Establish runtime, lifecycle, fixed step, seeded RNG, and input log | unassigned | shared scaffold paths | discovery | unassigned | unassigned | pending |
+| vertical-slice | Prove one complete integrated objective with success and failure | unassigned | assign after architecture freeze | bootstrap | unassigned | unassigned | pending |
+| harness | Build playtest, captures, replay check, and active profile | unassigned | diagnostic and tool paths | bootstrap | unassigned | unassigned | pending |
+| acceptance | Review all named states and verify final evidence | unassigned | evidence and report paths | vertical-slice, harness | independent critic | independent verifier | pending |
+
+## Assignment Detail
+
+Before activating a slice, add:
+
+- exact player-visible objective,
+- exact owned files or directories,
+- accepted dependencies,
+- observable acceptance conditions,
+- required commands and evidence,
+- named critic and verifier roles.
+
+Do not assign broad goals such as "make it polished" without a reproducible
+state, rubric, owner, and closing condition.
