@@ -1,8 +1,9 @@
 # Project Forge
 
-Project Forge is an AI-agnostic Agent Skills package for turning a product or
-game concept into an executable project contract, repository scaffold,
-ownership plan, evidence harness, and independent review loop.
+Project Forge is an AI-agnostic Agent Skills package for either bootstrapping a
+new product or adopting an existing Brownfield repository. It negotiates a
+finite goal with the user, binds execution to the accepted scope, and iterates
+until current evidence proves the outcome.
 
 The package does not depend on a specific model, agent API, or sub-agent
 implementation. Agents with parallel delegation can fan out independent work.
@@ -11,7 +12,8 @@ isolated sequential passes.
 
 ## Skills
 
-- `project-forge`: discovers, contracts, scaffolds, and coordinates a project.
+- `project-forge`: bootstraps Greenfield projects or adopts Brownfield
+  repositories through a negotiated, evidence-backed mission.
 - `project-forge-review`: independently reviews an integrated project and
   records evidence-backed findings.
 
@@ -72,7 +74,7 @@ where the concept is incomplete. Do not begin broad production work until the
 discovery contract and first vertical slice are coherent.
 ```
 
-## Generated Contract
+## Greenfield Contract
 
 A `threejs-game` bootstrap produces:
 
@@ -90,11 +92,61 @@ evidence/
 `project.yaml` contains JSON, which is valid YAML 1.2. This keeps the contract
 machine-readable without adding a runtime YAML dependency.
 
+## Brownfield Adoption
+
+Project Forge first scans an existing Git repository without writing files or
+running mutating project commands. It then presents one compact goal proposal:
+
+- observed baseline and explicit unknowns,
+- one finite outcome,
+- observable acceptance criteria,
+- included, excluded, and protected scope,
+- preserved invariants,
+- executable gates,
+- allowed autonomous actions and ask-before boundaries,
+- known debt outside the mission.
+
+After the user accepts that proposal, Forge creates only:
+
+```text
+.project-forge/
+  goal.json
+  baseline.json
+  state.json
+  evidence/
+```
+
+Existing project instructions, architecture documents, roadmaps, stacks, and
+commands remain authoritative inputs. A dirty worktree is recorded and
+preserved; Forge does not require a clean commit after ordinary edits.
+Acceptance is bound to both the validated goal hash and the observed worktree
+fingerprint, so neither can change silently between negotiation and execution.
+
+The portable controller is available at:
+
+```bash
+node skills/project-forge/scripts/brownfield.mjs \
+  --project "<existing repository>" inspect
+```
+
+Its read-only `next`, `status`, `check-scope`, and `check-completion` commands
+provide deterministic progress and stopping signals. Completion requires
+`VERIFIED`; green tests or an implementation summary alone are insufficient.
+
+Current v0.2 boundaries are explicit: one active finite mission, operation at
+the owning Git repository root, no background daemon, and mechanical
+fingerprinting of tracked plus non-ignored untracked files. Ignored secrets and
+other authority boundaries still require agent compliance and independent
+review.
+
 ## Development Principles
 
 - Product rules and acceptance evidence are agent-independent.
 - Capability differences change scheduling, not quality gates.
 - Missing browser, visual, or performance evidence stays `unverified`.
+- Accepted Brownfield goals cannot expand silently.
+- Pre-existing failures and introduced regressions remain distinct.
+- Evidence becomes stale when the product worktree changes.
 - Implementers cannot approve their own work.
 - Parallel work requires disjoint ownership.
 - Coupled systems are integrated and tuned sequentially.

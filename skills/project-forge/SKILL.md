@@ -1,17 +1,18 @@
 ---
 name: project-forge
-description: Bootstrap an original game or software project from a concept by producing a product contract, architecture, ownership plan, quality gates, evidence plan, and repository scaffold. Use when starting a new project, turning an idea into an executable build plan, adapting a proven production method to a new product, or recovering a project that lacks explicit contracts and acceptance evidence.
+description: Bootstrap a new project or adopt an existing Brownfield repository by negotiating a finite, evidence-backed goal, freezing its scope and autonomy envelope, and iterating until the accepted completion criteria are verified. Use when starting a project, recovering an existing project, or autonomously bringing a repository to a user-agreed outcome.
 license: MIT
 compatibility: Requires Git and Node.js 18+ for bundled scripts. Visual verification benefits from browser and screenshot automation.
 metadata:
   author: moinsen-dev
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Project Forge
 
-Turn an incomplete concept into a coherent, testable project without coupling
-the workflow to a particular model, agent product, or delegation API.
+Turn an incomplete concept or existing repository into a coherent, finite,
+testable mission without coupling the workflow to a particular model, agent
+product, persistence mechanism, or delegation API.
 
 Do not treat a generated scaffold, a large implementation, elapsed effort, or
 subjective confidence as proof that a product works.
@@ -20,6 +21,10 @@ subjective confidence as proof that a product works.
 
 Load only the references needed for the current phase:
 
+- Brownfield goal negotiation and sidecar:
+  [references/brownfield-goal-contract.md](references/brownfield-goal-contract.md)
+- Brownfield execution and completion:
+  [references/brownfield-state-machine.md](references/brownfield-state-machine.md)
 - Product and file contracts: [references/project-contract.md](references/project-contract.md)
 - Role scheduling and capability fallbacks:
   [references/orchestration.md](references/orchestration.md)
@@ -30,17 +35,29 @@ Load only the references needed for the current phase:
 
 ## Workflow
 
-### 1. Inspect Before Creating
+### 1. Inspect And Select The Operating Mode
 
 Inspect the current directory, Git state, existing instructions, package files,
 tests, tools, and generated artifacts.
 
+- A help, explanation, review, or status request is read-only.
 - Never overwrite a non-empty target directory.
 - Preserve user changes and existing ownership boundaries.
-- Prefer the repository's established stack when adapting an existing project.
+- Use Greenfield bootstrap only for a new empty target.
+- Use Brownfield adoption for an existing non-empty Git repository.
+- Prefer the existing stack, commands, governance, and contracts in Brownfield.
 - Record conflicts between user intent and repository contracts before coding.
 
-### 2. Run Product Discovery
+For Brownfield, run the deterministic read-only scan:
+
+```bash
+node scripts/brownfield.mjs --project "<project directory>" inspect
+```
+
+Resolve `scripts/brownfield.mjs` relative to this skill directory. The scan does
+not run tests, builds, migrations, or any command that can change project state.
+
+### 2. Negotiate One Finite Goal
 
 Convert the concept into explicit decisions:
 
@@ -48,24 +65,42 @@ Convert the concept into explicit decisions:
 - product fantasy or value proposition,
 - core loop or primary workflow,
 - innovation hypothesis,
-- non-negotiable rules,
+- non-negotiable rules and protected invariants,
 - deliberately excluded scope,
 - first complete vertical slice,
 - named success, failure, and edge states,
 - legal, privacy, safety, and originality boundaries,
 - measurable completion evidence.
 
-Infer conservative defaults when information is incomplete and label them as
-assumptions. Ask only when a missing decision would make implementation unsafe,
-irreversible, or materially incoherent.
+For Brownfield, distinguish:
 
-For an innovative game, keep the initial phase as `discovery`. Prove the core
-verb and feedback loop before freezing a production architecture around it.
+- the observed baseline from the desired outcome,
+- pre-existing failures from introduced regressions,
+- included paths from excluded and protected paths,
+- behavior that must change from behavior that must survive,
+- ordinary autonomous actions from actions that still require the user,
+- goal-relevant work from unrelated cleanup.
 
-### 3. Freeze the First Contract
+Present one compact proposal using
+[references/brownfield-goal-contract.md](references/brownfield-goal-contract.md).
+Ask only when a missing decision materially changes behavior, evidence,
+authority, or blast radius. Do not ask the user to approve internal phases,
+task decomposition, or routine reversible repairs.
 
-Use [references/project-contract.md](references/project-contract.md) to define
-the canonical outputs. For the first supported template, scaffold with:
+The user must accept the complete goal before Brownfield writes begin. If the
+user already accepted the exact proposal in the conversation, do not ask again.
+Do not treat a vague request to improve the whole repository as a finite goal.
+
+For Greenfield, infer conservative defaults when information is incomplete and
+label them as assumptions. Ask when a missing decision makes implementation
+unsafe, irreversible, or materially incoherent. Keep an innovative game in
+`discovery` until the core verb and feedback loop are coherent.
+
+### 3. Freeze The Correct Contract
+
+For Greenfield, use
+[references/project-contract.md](references/project-contract.md) and scaffold
+the first supported template with:
 
 ```bash
 node scripts/init.mjs \
@@ -75,19 +110,34 @@ node scripts/init.mjs \
   --output "<target directory>"
 ```
 
-Resolve `scripts/init.mjs` relative to this skill directory. The command creates
-a safe initial contract but does not replace product-specific reasoning.
+The command creates a safe initial contract but does not replace
+product-specific reasoning. Replace generic defaults with concrete project
+rules.
 
-Replace generic defaults with concrete project rules. Keep:
+For Brownfield, do not generate root contracts. After the user accepts the
+proposal:
 
-- `prompt.md` responsible for product scope and quality target,
-- `ARCHITECTURE.md` responsible for technical contracts and boundaries,
-- `AGENTS.md` responsible for ownership, review, and handoff,
-- `ASSIGNMENTS.md` responsible for current work allocation,
-- `QUALITY_GATES.md` responsible for observable acceptance,
-- `project.yaml` and `forge-state.json` machine-readable.
+1. Create only `.project-forge/goal.json`.
+2. Validate it:
 
-### 4. Plan the First Vertical Slice
+       node scripts/brownfield.mjs \
+         --project "<project directory>" validate-goal
+
+3. Confirm that the returned baseline fingerprint still matches the read-only
+   scan presented during negotiation. If it changed, rescan and present the
+   material delta before continuing.
+4. Accept it once:
+
+       node scripts/brownfield.mjs \
+         --project "<project directory>" accept \
+         --goal-hash "<goal hash returned by validate-goal>" \
+         --baseline-fingerprint "<baseline fingerprint returned by validate-goal>"
+
+Acceptance records the observed dirty worktree without cleaning, committing,
+reverting, or overwriting it. A later goal edit returns `GOAL_CHANGED` and
+requires renewed user agreement.
+
+### 4. Plan The First Vertical Slice
 
 Define the smallest integrated path that proves the product's central claim.
 It must exercise real runtime behavior, not an isolated mock or disconnected
@@ -106,9 +156,10 @@ Every slice needs:
 - one current status.
 
 Do not fan out coupled state, shared schemas, or files with overlapping
-ownership.
+ownership. In Brownfield, select work from the highest-value unmet goal
+criterion. Do not create a broad parallel backlog or absorb unrelated debt.
 
-### 5. Match Work to Available Capabilities
+### 5. Match Work To Available Capabilities
 
 Follow [references/orchestration.md](references/orchestration.md).
 
@@ -126,6 +177,10 @@ acceptance threshold.
 
 ### 6. Implement Through Evidence Loops
 
+Before the first Brownfield implementation edit, capture every required gate's
+baseline result. A failing `no-regression` gate needs a stable,
+diagnosis-based failure fingerprint.
+
 For each slice:
 
 1. Contract ownership, acceptance, and evidence.
@@ -139,12 +194,31 @@ For each slice:
 9. Independently verify the evidence.
 10. Integrate and rerun affected cross-system gates.
 
+For Brownfield, run `next` after each meaningful evidence update:
+
+```bash
+node scripts/brownfield.mjs --project "<project directory>" next
+```
+
+Continue immediately while it returns a baseline gate, acceptance criterion,
+current gate, or review action. Use the mutation commands and transitions in
+[references/brownfield-state-machine.md](references/brownfield-state-machine.md).
+
+Pause for the user only when:
+
+- the goal or accepted scope must change,
+- the accepted baseline record no longer matches its stored hash,
+- an excluded or protected path must be touched,
+- a listed `ask_before` boundary is reached,
+- a legal or safety constraint intervenes,
+- one independent diagnostic pass after `STALLED` finds no new in-scope path.
+
 Use `project-forge-review` for the independent review phase when it is
 installed.
 
-### 7. Validate the Contract
+### 7. Validate The Contract
 
-Run:
+For Greenfield, run:
 
 ```bash
 node scripts/validate.mjs --project "<target directory>" --strict
@@ -154,6 +228,17 @@ node scripts/status.mjs --project "<target directory>"
 The validator checks structure, machine-readable state, unresolved template
 tokens, agent-specific control phrases, and required contract sections. It does
 not prove runtime quality.
+
+For Brownfield, use:
+
+```bash
+node scripts/brownfield.mjs --project "<project directory>" status
+node scripts/brownfield.mjs --project "<project directory>" check-scope
+node scripts/brownfield.mjs --project "<project directory>" check-completion
+```
+
+These commands are read-only. Stop successfully only when
+`check-completion` returns `VERIFIED`.
 
 ### 8. Report Honestly
 
@@ -184,3 +269,11 @@ the next gate. Never convert missing evidence into a pass.
   characters, code, or trade dress.
 - Do not claim premium quality from a single favorable screenshot.
 - Do not start broad production before the central interaction is coherent.
+- Do not write a Brownfield sidecar before the user accepts its complete goal.
+- Do not silently expand a Brownfield goal, scope, authority, or baseline.
+- Do not require a clean worktree or a commit after ordinary changes.
+- Do not fix unrelated pre-existing debt merely because it was discovered.
+- Do not call an unchanged known failure a regression pass without the same
+  stable failure fingerprint.
+- Do not accept evidence captured against an older worktree fingerprint.
+- Do not promise a background daemon or hidden continuation mechanism.

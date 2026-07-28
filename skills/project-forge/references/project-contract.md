@@ -1,7 +1,13 @@
 # Project Contract
 
-Project Forge generates a human-readable contract and a small machine-readable
-state model. Product-specific details must replace generic defaults before broad
+Project Forge supports two contract shapes:
+
+- Greenfield generates a human-readable project contract and a small
+  machine-readable state model.
+- Brownfield adds one namespaced, hash-bound mission beside the repository's
+  existing contracts.
+
+Product-specific details must replace generic defaults before broad
 implementation begins.
 
 ## Required Files
@@ -112,3 +118,60 @@ When generated documents disagree:
 8. implementation.
 
 Update the owning contract before dependent work continues.
+
+## Brownfield Sidecar
+
+Brownfield adoption does not require or overwrite the Greenfield files above.
+It uses:
+
+### `.project-forge/goal.json`
+
+Normative, user-accepted mission containing:
+
+- one finite outcome,
+- included, excluded, and protected scope,
+- observable acceptance criteria,
+- preserved invariants,
+- executable gates and baseline policies,
+- allowed autonomy and ask-before boundaries,
+- non-goals and stopping rules.
+
+The accepted content is hash-bound. A semantic edit requires renewed user
+agreement before execution continues.
+
+### `.project-forge/baseline.json`
+
+Observed facts at acceptance time:
+
+- Git revision and branch,
+- dirty paths and content fingerprints,
+- whole-worktree fingerprint,
+- detected stack, package manager, scripts, and instructions.
+
+It is not a quality claim and does not require a clean worktree.
+
+### `.project-forge/state.json`
+
+Mutable criterion, invariant, gate, review, attempt, stagnation, and
+current-action state. It stores the accepted goal and baseline hashes and cannot
+redefine either source.
+
+### `.project-forge/evidence/`
+
+Optional inspectable artifacts referenced by state records. Merely placing a
+file here does not make its claim verified.
+
+## Brownfield Precedence
+
+When Brownfield sources disagree:
+
+1. latest explicit user instruction,
+2. legal and safety constraints,
+3. accepted `.project-forge/goal.json`,
+4. existing repository product, architecture, and agent contracts,
+5. observed `.project-forge/baseline.json`,
+6. operational `.project-forge/state.json`,
+7. implementation.
+
+Resolve material conflicts during goal negotiation. Do not use precedence as
+permission to silently violate an existing contract during execution.

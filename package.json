@@ -1,8 +1,8 @@
 {
   "name": "project-forge-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "AI-agnostic Agent Skills for bootstrapping and reviewing evidence-driven software projects.",
+  "description": "AI-agnostic Agent Skills for bootstrapping or converging software projects through negotiated, evidence-driven goals.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -1,0 +1,35 @@
+{
+  "git" : {
+    "current_branch" : "main",
+    "github_url" : "https:\/\/github.com\/moinsen-dev\/project-forge",
+    "has_uncommitted_changes" : true,
+    "is_repo" : true,
+    "last_commit_author" : "Ulrich Diedrichsen",
+    "last_commit_date" : "2026-07-28T07:16:17Z",
+    "last_commit_message" : "ci: use current GitHub actions runtimes",
+    "stale_days" : 0,
+    "total_commits" : 2,
+    "uncommitted_files_count" : 11
+  },
+  "last_scanned" : "2026-07-28T13:18:31Z",
+  "project_path" : "\/Users\/udi\/work\/moinsen\/opensource\/project-forge",
+  "pumuckl_version" : 1,
+  "report" : {
+    "ai_note" : ""
+  },
+  "scan" : {
+    "fast" : {
+      "at" : "2026-07-28T13:18:31Z",
+      "head" : "24f0dba",
+      "mtime" : 1785240943.4810061
+    },
+    "git" : {
+      "at" : "2026-07-28T13:15:57Z",
+      "head" : "24f0dba",
+      "mtime" : 1785240943.4810061
+    }
+  },
+  "scoring" : {
+    "ai_note" : ""
+  }
+}

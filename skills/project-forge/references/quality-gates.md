@@ -47,6 +47,23 @@ Use only:
 
 `UNVERIFIED` is not failure, but it is never completion.
 
+## Brownfield Baselines
+
+Run required baseline gates after the user accepts the goal and before product
+edits begin. Classify each gate explicitly:
+
+- `must-pass`: current evidence must pass.
+- `no-regression`: an existing failure may remain only when baseline and current
+  captures share the same non-empty, diagnosis-based failure fingerprint.
+
+Do not require the whole legacy project to become green unless that outcome is
+inside the accepted goal. Conversely, do not hide a worsened failure under an
+old label. A change in failing tests, failure mode, severity, or user impact
+requires a new fingerprint and blocks `no-regression`.
+
+Criterion, invariant, gate, and review evidence is stale when its recorded
+worktree fingerprint no longer matches the current product state.
+
 ## Visual Comparison
 
 When legal reference captures are available:
