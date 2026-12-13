@@ -1,0 +1,42 @@
+{
+  "decision" : {
+    "decided_at" : "2026-11-28T08:36:31Z",
+    "reason" : "Strong idea (Impact 75) · quiet for 122 days · 70% done",
+    "retired_before" : false,
+    "review_at" : "2027-02-26T08:36:31Z",
+    "source" : "rule",
+    "verdict" : "park"
+  },
+  "git" : {
+    "github_url" : "https:\/\/github.com\/moinsen-dev\/project-forge",
+    "has_uncommitted_changes" : false,
+    "is_repo" : true
+  },
+  "project_path" : "\/Users\/udi\/work\/moinsen\/opensource\/project-forge",
+  "pumuckl_version" : 1,
+  "report" : {
+    "accent" : "#F59E0B",
+    "ai_note" : "Mit Tests, Validierung und einem klaren Brownfield-Workflow steht das Fundament von Project Forge – der Rest ist Feinschliff und Veröffentlichung.",
+    "ai_suggestion" : "Führe `npm run check` aus, um den aktuellen Stand zu verifizieren, und schließe danach die README-Abschnitte zu Brownfield-Adoption ab, die mitten im Satz abbrechen.",
+    "effort_to_complete" : 40,
+    "impact" : 75,
+    "overall_gem_score" : 72,
+    "progress" : 70,
+    "re_entry_action" : "`npm run check` ausführen und Ergebnis prüfen",
+    "re_entry_effort" : "~30min",
+    "re_entry_why" : "So siehst du in wenigen Minuten, ob Validierung und Tests nach 58 Tagen Pause noch grün sind, und hast eine verlässliche Ausgangsbasis für die Veröffentlichung.",
+    "recency" : 35,
+    "resumption_ease" : 80,
+    "vision" : "Ein modell-agnostisches Skill-Paket, das Projekte per verhandeltem, endlichem Ziel und belegbarer Evidenz startet oder in bestehende Repos konvergiert."
+  },
+  "retired" : true,
+  "scoring" : {
+    "ai_note" : "Mit Tests, Validierung und einem klaren Brownfield-Workflow steht das Fundament von Project Forge – der Rest ist Feinschliff und Veröffentlichung.",
+    "ai_suggestion" : "Führe `npm run check` aus, um den aktuellen Stand zu verifizieren, und schließe danach die README-Abschnitte zu Brownfield-Adoption ab, die mitten im Satz abbrechen.",
+    "effort_to_complete" : 40,
+    "impact" : 75,
+    "overall_gem_score" : 72,
+    "progress" : 70,
+    "recency" : 35
+  }
+}
